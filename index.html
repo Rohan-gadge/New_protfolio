@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rohan Gadge - Java Full Stack Developer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        color: #2c3e50;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        text-align: center;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        margin-bottom: 40px;
+        animation: fadeInDown 1s ease;
+        box-shadow: 0 10px 40px rgba(100, 150, 255, 0.15);
+      }
+
+      .profile-img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        border: 5px solid #5b8def;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(91, 141, 239, 0.3);
+        animation: float 3s ease-in-out infinite;
+      }
+
+      h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .tagline {
+        font-size: 1.3em;
+        opacity: 0.9;
+        margin-bottom: 20px;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: #ffd700;
+      }
+
+      .stat-label {
+        font-size: 0.9em;
+        opacity: 0.8;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .social-btn {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 12px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 600;
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+      }
+
+      .social-btn:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .section {
+        margin-bottom: 60px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .section-title {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-align: center;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .project-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        /* border-radius: 20px; */
+        box-shadow: 0px 5px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .project-content {
+        padding: 25px;
+      }
+
+      .project-title {
+        font-size: 1.8em;
+        margin-bottom: 15px;
+      }
+
+      .project-desc {
+        opacity: 0.9;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.85em;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-block;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .skills-container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .skill-category h3 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+        color: #ffd700;
+      }
+
+      .skill-list {
+        list-style: none;
+      }
+
+      .skill-list li {
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .contact-section {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .contact-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-item strong {
+        font-size: 1.2em;
+        margin-bottom: 10px;
+        color: #ffd700;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 20px;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img src="./profile.jpg" alt="Rohan Gadge" class="profile-img" />
+        <h1>Rohan Laxman Gadge</h1>
+        <p class="tagline">
+          🚀 Java Full Stack Developer | Building Scalable Web Applications
+        </p>
+
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-number">9.24</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">LeetCode Problems</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">Projects Deployed</div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a
+            href="https://github.com/Rohan-gadge"
+            target="_blank"
+            class="social-btn"
+            >GitHub</a
+          >
+          <a
+            href="https://linkedin.com/in/rohangadge45"
+            target="_blank"
+            class="social-btn"
+            >LinkedIn</a
+          >
+          <a href="mailto:rohangadge486@gmail.com" class="social-btn">Email</a>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">💼 Featured Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <img
+              src="./PM.png"
+              alt="Productivity Master"
+              class="project-img"
+              onerror="this.src='data:image/svg+xml,%3Csvg width=\'400\' height=\'250\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'400\' height=\'250\' fill=\'%237c3aed\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3EProductivity Master%3C/text%3E%3C/svg%3E'"
+            />
+            <div class="project-content">
+              <h3 class="project-title">Productivity Master</h3>
+              <p class="project-desc">
+                A comprehensive productivity dashboard with drag-and-drop task
+                manager, habit tracker, Pomodoro timer, and interactive
+                analytics using Chart.js.
+              </p>
+              <div class="project-tags">
+                <span class="tag">JavaScript ES6+</span>
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">Chart.js</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Rohan-gadge/Productivity-Master.git"
+                  target="_blank"
+                  class="btn"
+                  >GitHub</a
+                >
+                <a
+                  href="https://lambent-bunny-d8dac8.netlify.app/"
+                  target="_blank"
+                  class="btn"
+                  >Live Demo</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="./EMS.png"
+              alt="Team Central EMS"
+              class="project-img"
+              onerror="this.src='data:image/svg+xml,%3Csvg width=\'400\' height=\'250\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'400\' height=\'250\' fill=\'%236366f1\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3ETeam Central EMS%3C/text%3E%3C/svg%3E'"
+            />
+            <div class="project-content">
+              <h3 class="project-title">Team Central - EMS</h3>
+              <p class="project-desc">
+                Full-stack employee management system with complete CRUD
+                operations, MySQL backend, and responsive UI with client-side
+                validation.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Java Servlets</span>
+                <span class="tag">JSP</span>
+                <span class="tag">JDBC</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Rohan-gadge"
+                  target="_blank"
+                  class="btn"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <img
+              src="./RE.png"
+              alt="TasteYatra"
+              class="project-img"
+              onerror="this.src='data:image/svg+xml,%3Csvg width=\'400\' height=\'250\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Crect width=\'400\' height=\'250\' fill=\'%2310b981\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3ETasteYatra%3C/text%3E%3C/svg%3E'"
+            />
+            <div class="project-content">
+              <h3 class="project-title">TasteYatra Restaurant</h3>
+              <p class="project-desc">
+                Fully responsive restaurant website with modern design, CSS Grid
+                layout for menu gallery, and appealing visual presentation.
+              </p>
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">CSS Grid</span>
+                <span class="tag">Responsive Design</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Rohan-gadge"
+                  target="_blank"
+                  class="btn"
+                  >GitHub</a
+                >
+                <a
+                  href="https://lambent-bunny-d8dac8.netlify.app/"
+                  target="_blank"
+                  class="btn"
+                  >Live Demo</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🛠️ Technical Skills</h2>
+        <div class="skills-container">
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h3>Languages</h3>
+              <ul class="skill-list">
+                <li>Java (Advanced)</li>
+                <li>JavaScript</li>
+                <li>HTML5 & CSS3</li>
+                <li>SQL</li>
+              </ul>
+            </div>
+            <div class="skill-category">
+              <h3>Frameworks & Libraries</h3>
+              <ul class="skill-list">
+                <li>Servlet & JSP</li>
+                <li>React.js (Basic)</li>
+                <li>Bootstrap</li>
+                <li>Chart.js</li>
+              </ul>
+            </div>
+            <div class="skill-category">
+              <h3>Databases & Tools</h3>
+              <ul class="skill-list">
+                <li>MySQL</li>
+                <li>JDBC</li>
+                <li>Git & GitHub</li>
+                <li>VS Code, Eclipse, IntelliJ</li>
+              </ul>
+            </div>
+            <div class="skill-category">
+              <h3>Core Strengths</h3>
+              <ul class="skill-list">
+                <li>Problem-Solving</li>
+                <li>Team Collaboration</li>
+                <li>Time Management</li>
+                <li>RESTful APIs</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact-section">
+          <h2 class="section-title">📧 Get In Touch</h2>
+          <p style="font-size: 1.2em; margin-bottom: 20px">
+            Let's build something amazing together!
+          </p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>rohangadge486@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <strong>Phone</strong>
+              <span>+91-9503706930</span>
+            </div>
+            <div class="contact-item">
+              <strong>Location</strong>
+              <span>Belhe, Maharashtra</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          🎓 B.Sc. Computer Science | Samarth College of Engineering | CGPA:
+          9.24/10
+        </p>
+        <p style="margin-top: 15px; opacity: 0.8">
+          © 2025 Rohan Gadge. All rights reserved.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
